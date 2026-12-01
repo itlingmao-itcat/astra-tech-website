@@ -27,7 +27,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build static site
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Custom domains serve from apex root — no /repo prefix.
+          NEXT_PUBLIC_BASE_PATH: ""
         run: npx next build
       - uses: actions/upload-pages-artifact@v3
         with:
